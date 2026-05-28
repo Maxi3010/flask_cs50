@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Register - flask_cs50{% endblock %}
+
+{% block body %}
+    <h1>Register</h1>
+    <form action="{{ url_for('register') }}" method="post">
+        <label for="name">Name</label>
+        <input autocomplete="off" autofocus id="name" name="name" placeholder="Name" type="text">
+
+        <fieldset>
+            <legend>Sports</legend>
+            {% for sport in sports %}
+                <label class="check">
+                    <input name="sport" type="checkbox" value="{{ sport }}">
+                    {{ sport }}
+                </label>
+            {% endfor %}
+        </fieldset>
+
+        <button type="submit">Register</button>
+    </form>
+{% endblock %}

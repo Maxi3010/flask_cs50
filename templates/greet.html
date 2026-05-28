@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+
+{% block title %}Hello - flask_cs50{% endblock %}
+
+{% block body %}
+    <h1>Hello, {{ name }}!</h1>
+    <p><a href="{{ url_for('greet') }}">Greet someone else</a></p>
+{% endblock %}

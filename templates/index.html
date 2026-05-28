@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - flask_cs50{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <div>
+            <h1>CS50 Flask Examples</h1>
+            {% if name %}
+                <p>Welcome back, {{ name }}.</p>
+            {% else %}
+                <p>A complete Flask project that combines forms, sessions, SQLite, JSON, and templates.</p>
+            {% endif %}
+        </div>
+        <img src="{{ url_for('static', filename='cat.jpg') }}" alt="Cat">
+    </section>
+
+    <section class="grid">
+        <a class="tile" href="{{ url_for('greet') }}">
+            <strong>Greet</strong>
+            <span>Submit a name and render a response.</span>
+        </a>
+        <a class="tile" href="{{ url_for('register_form') }}">
+            <strong>Register</strong>
+            <span>Store sports registrations in SQLite.</span>
+        </a>
+        <a class="tile" href="{{ url_for('shows') }}">
+            <strong>Shows</strong>
+            <span>Search a show database with Ajax.</span>
+        </a>
+        <a class="tile" href="{{ url_for('books') }}">
+            <strong>Books</strong>
+            <span>Add books to a session cart.</span>
+        </a>
+    </section>
+{% endblock %}

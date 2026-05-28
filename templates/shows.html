@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}Shows - flask_cs50{% endblock %}
+
+{% block body %}
+    <h1>Shows</h1>
+    <input autocomplete="off" autofocus id="show-search" placeholder="Query" type="search">
+    <ul id="shows"></ul>
+
+    <script>
+        const input = document.querySelector("#show-search");
+        const list = document.querySelector("#shows");
+
+        input.addEventListener("input", async () => {
+            const response = await fetch(`/search?q=${encodeURIComponent(input.value)}`);
+            const shows = await response.json();
+
+            list.innerHTML = "";
+            for (const show of shows) {
+                const item = document.createElement("li");
+                item.textContent = show.title;
+                list.append(item);
+            }
+        });
+    </script>
+{% endblock %}

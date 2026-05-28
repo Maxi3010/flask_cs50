@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %}Login - flask_cs50{% endblock %}
+
+{% block body %}
+    <h1>Login</h1>
+    <form action="{{ url_for('login') }}" method="post">
+        <label for="name">Name</label>
+        <input autocomplete="off" autofocus id="name" name="name" placeholder="Name" type="text">
+        <button type="submit">Login</button>
+    </form>
+{% endblock %}

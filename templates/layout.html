@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width">
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <title>{% block title %}flask_cs50{% endblock %}</title>
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="{{ url_for('index') }}">flask_cs50</a>
+            <nav>
+                <a href="{{ url_for('greet') }}">Greet</a>
+                <a href="{{ url_for('register_form') }}">Register</a>
+                <a href="{{ url_for('registrants') }}">Registrants</a>
+                <a href="{{ url_for('shows') }}">Shows</a>
+                <a href="{{ url_for('books') }}">Books</a>
+                <a href="{{ url_for('cart') }}">Cart</a>
+                {% if name or session.get("name") %}
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main>
+            {% block body %}{% endblock %}
+        </main>
+    </body>
+</html>
