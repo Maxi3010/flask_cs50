@@ -1,4 +1,5 @@
 import sqlite3
+import os
 from pathlib import Path
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
@@ -13,7 +14,7 @@ SPORTS = [
 ]
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "dev"
+app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY", "dev")
 
 
 def rows_from(db_name, query, args=()):

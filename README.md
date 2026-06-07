@@ -67,6 +67,12 @@ pip install -r requirements.txt
 
 ### 4. Run the application
 
+For local development, you can set a Flask session secret before starting the app:
+
+```powershell
+$env:FLASK_SECRET_KEY = "replace-with-a-local-development-secret"
+```
+
 ```powershell
 flask --app app run --debug
 ```
@@ -86,6 +92,12 @@ The project uses local SQLite database files:
 - `store.db` stores book data for the cart example
 
 The `registrants` table is created automatically when the application starts if it does not already exist.
+
+## Security Notes
+
+- The app uses `FLASK_SECRET_KEY` for Flask sessions and falls back to `"dev"` only for local practice runs.
+- The project is intended for learning and is not configured as a production deployment.
+- SQLite database files are included as small sample datasets for the CS50-style exercises.
 
 ## Purpose
 
