@@ -1,5 +1,7 @@
 # Flask CS50 Practice Project
 
+**English** · [Deutsch](README.de.md)
+
 A small Flask web application that combines several CS50-style exercises into one project. It demonstrates routing, templates, form handling, sessions, SQLite queries, JSON responses, and basic client-side search.
 
 ## Features
@@ -26,7 +28,8 @@ A small Flask web application that combines several CS50-style exercises into on
 .
 |-- app.py
 |-- requirements.txt
-|-- README.md
+|-- README.md          # Documentation (English)
+|-- README.de.md       # Documentation (German)
 |-- froshims.db
 |-- shows.db
 |-- store.db
